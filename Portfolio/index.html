@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio</title>
+  <style>
+    body {
+      background-image: url('https://img.freepik.com/premium-photo/dark-black-gray-blurred-background-has-little-abstract-light-soft-background-wallpaperdesigngraphic-presentation_532332-224.jpg');
+      background-size: cover;
+      background-position: center;
+      margin: 0;
+      padding: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background-image: url('https://img.freepik.com/premium-photo/laptop-with-cup-coffee-cup-coffee-table_605423-113029.jpg');
+      background-size: cover;
+      background-position: center;
+      width: 40%;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 10px 30px rgba(255, 255, 255, 0.2);
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: flex-start;
+      position: relative;
+    }
+
+    /* Navigation */
+    nav.button {
+      display: flex;
+      gap: 15px;
+      margin-bottom: 20px;
+    }
+
+    nav.button a button {
+      background-color: #184153;
+      color: white;
+      padding: 8px 12px;
+      font-size: 12px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      transition: 0.3s ease;
+    }
+
+    nav.button a button:hover {
+      background-color: #283b4e;
+      transform: scale(1.05);
+      box-shadow: 0 0 6px white;
+    }
+
+    /* Heading */
+    .text h1 {
+      color: aliceblue;
+      font-size: 26px;
+      margin: 10px 0 5px 0;
+    }
+
+    /* Description */
+    .text1 {
+      color: rgb(216, 219, 221);
+      font-size: 14px;
+      line-height: 1.4;
+      max-width: 70%;
+      text-align: justify;
+      margin-top: 5px;
+    }
+
+    /* RESPONSIVE FIXES */
+    @media (max-width: 1024px) {
+      .container {
+        width: 60%;
+      }
+      .text1 {
+        max-width: 85%;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        width: 80%;
+        padding: 20px;
+      }
+
+      nav.button {
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      nav.button a button {
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+
+      .text h1 {
+        font-size: 22px;
+      }
+
+      .text1 {
+        font-size: 13px;
+        max-width: 100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        width: 95%;
+        padding: 18px;
+      }
+
+      nav.button a button {
+        width: auto;
+        padding: 6px 9px;
+      }
+
+      .text h1 {
+        font-size: 20px;
+      }
+
+      .text1 {
+        font-size: 12px;
+        max-width: 100%;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <!-- Navigation -->
+    <nav class="button">
+      <a href="#home"><button>Home</button></a>
+      <a href="aboutMe.html"><button>About Me</button></a>
+      <a href="project.html"><button>Projects</button></a>
+      <a href="contact.html"><button>Contact</button></a>
+    </nav>
+
+    <!-- Heading -->
+    <div class="text">
+      <h1>I am Anjali</h1>
+    </div>
+
+    <!-- Description -->
+    <p class="text1">
+       I am a passionate Computer Engineer with a software development. 
+       I am always eager to push the boundaries of technology. 
+       With a deep love for technology, coding, and system design. 
+       Explore my work and feel free to connect. 
+       I’d love to collaborate on exciting projects!
+    </p>
+
+  </div>
+
+</body>
+</html>

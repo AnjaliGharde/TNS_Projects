@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact | Anjali Gharde</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #cfd9df, #e2ebf0);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Navbar */
+        nav {
+            background: rgba(31, 42, 54, 0.9);
+            color: #fff;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            backdrop-filter: blur(4px);
+        }
+
+        nav .logo {
+            font-size: 22px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 18px;
+            font-weight: 600;
+            font-size: 15px;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            opacity: 0.75;
+        }
+
+        /* Main Area */
+        .wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px;
+        }
+
+        .container {
+            width: 92%;
+            max-width: 1000px;
+            height: 78%;
+            display: flex;
+            gap: 22px;
+        }
+
+        /* Box Design */
+        .box {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.65);
+            padding: 25px;
+            border-radius: 14px;
+            border: 1px solid rgba(255,255,255,0.4);
+            backdrop-filter: blur(8px);
+            overflow: auto;
+            box-shadow: 0 8px 22px rgba(0,0,0,0.15);
+        }
+
+        .box h2 {
+            margin-bottom: 18px;
+            font-size: 23px;
+            font-weight: 700;
+            color: #1f2a36;
+        }
+
+        .info-item {
+            margin-bottom: 18px;
+        }
+
+        .info-item strong {
+            font-size: 15px;
+            color: #222;
+        }
+
+        .info-item p {
+            font-size: 14px;
+            color: #444;
+            margin-top: 4px;
+        }
+
+        /* Social Links */
+        .social-links {
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            display: inline-block;
+            margin-right: 10px;
+            padding: 7px 14px;
+            font-size: 14px;
+            border-radius: 6px;
+            text-decoration: none;
+            border: 1px solid #1f2a36;
+            color: #1f2a36;
+            transition: 0.3s;
+            font-weight: 600;
+        }
+
+        .social-links a:hover {
+            background: #1f2a36;
+            color: #fff;
+        }
+
+        /* Form Fields */
+        label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #222;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 6px 0 16px;
+            border: 1px solid #b7c2d3;
+            border-radius: 6px;
+            background: rgba(255,255,255,0.8);
+            font-size: 14px;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            background: #fff;
+            border-color: #4a68a2;
+            box-shadow: 0 0 5px rgba(64,101,164,0.25);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #4a68a2;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        button:hover {
+            background: #3a5281;
+        }
+
+        /* Mobile Scaling */
+        @media (max-width: 768px) {
+            .container {
+                transform: scale(0.85);
+                transform-origin: top center;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                transform: scale(0.75);
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">Anjali Gharde</div>
+        <div>
+            <a href="index.html">Home</a>
+            <a href="aboutMe.html">About</a>
+        </div>
+    </nav>
+
+    <!-- MAIN CONTENT -->
+    <div class="wrapper">
+        <div class="container">
+
+            <!-- LEFT SECTION -->
+            <div class="box">
+                <h2>Contact Information</h2>
+
+                <div class="info-item">
+                    <strong>Location:</strong>
+                    <p>Pune, Maharashtra, India</p>
+                </div>
+
+                <div class="info-item">
+                    <strong>Email:</strong>
+                    <p>ghardeanjali05@gmail.com</p>
+                </div>
+
+                <div class="info-item">
+                    <strong>Phone:</strong>
+                    <p>+91 9588679333</p>
+                </div>
+
+                <!-- Social Buttons -->
+                <div class="social-links">
+                    <a href="https://github.com/AnjaliGharde" target="_blank">GitHub</a>
+                    <a href="https://www.linkedin.com/in/anjali-gharde" target="_blank">LinkedIn</a>
+                </div>
+
+            </div>
+
+            <!-- RIGHT SECTION -->
+            <div class="box">
+                <h2>Send Message</h2>
+
+                <form>
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your name">
+
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email">
+
+                    <label>Subject</label>
+                    <input type="text" placeholder="Enter subject">
+
+                    <label>Your Message</label>
+                    <textarea rows="4" placeholder="Enter your message"></textarea>
+
+                    <button>Send Message</button>
+                </form>
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>

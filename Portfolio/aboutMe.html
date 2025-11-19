@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Me | Kiran Gharde</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body, html {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            line-height: 1.6;
+            height: 100vh;
+            overflow: hidden; /* Completely disable scrolling */
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.85);
+            color: white;
+            padding: 15px 5%;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            height: 45px;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        nav button {
+            background: #4a6fa5;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        nav button a {
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        nav button:hover {
+            background: #3a5985;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .main-content {
+            height: calc(100vh - 110px); /* Full height minus nav and footer */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 700px;
+            height: auto;
+            max-height: calc(100vh - 150px);
+            padding: 25px;
+            background: #d2cecd;;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            overflow: hidden; /* No scrolling inside container either */
+        }
+
+        .profile-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 10px 0;
+        }
+
+        img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            margin-bottom: 20px;
+            /* border: 5px solid #4a6fa5; */
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+            object-fit: cover;
+        }
+
+        img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-family: 'Georgia', serif;
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: #4a6fa5;
+            border-radius: 2px;
+        }
+
+        p {
+            color: #555;
+            font-size: 0.95rem;
+            max-width: 550px;
+            margin: 0 auto 20px;
+            line-height: 1.5;
+        }
+
+        #b {
+            background: linear-gradient(to right, #4a6fa5, #6d8cc0);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            padding: 12px 30px;
+            cursor: pointer;
+            margin-top: 10px;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(74, 111, 165, 0.3);
+        }
+
+        #b:hover {
+            background: linear-gradient(to right, #3a5985, #5a7cb0);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(74, 111, 165, 0.4);
+        }
+
+        .skill {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+            gap: 12px;
+            margin-top: 20px;
+            padding: 10px;
+            max-height: 300px;
+            overflow: hidden; /* No scrolling for skills */
+        }
+
+        .skill-box {
+            padding: 15px 20px;
+            background: white;
+            border: 1px solid #e1e8ed;
+            border-radius: 10px;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .skill-box:hover {
+            background: #4a6fa5;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hidden {
+            display: none;
+        }
+/* 
+        footer {
+            text-align: center;
+            padding: 10px;
+            height: 40px;
+            color: #777;
+            font-size: 0.9rem;
+            background: rgba(255, 255, 255, 0.7);
+        } */
+
+        /* Responsive adjustments for different screen sizes */
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            nav {
+                padding: 15px;
+            }
+            
+            .skill {
+                grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+                gap: 10px;
+            }
+            
+            img {
+                width: 120px;
+                height: 120px;
+            }
+            
+            h1 {
+                font-size: 1.6rem;
+            }
+            
+            p {
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-height: 700px) {
+            .container {
+                padding: 15px;
+            }
+            
+            img {
+                width: 100px;
+                height: 100px;
+                margin-bottom: 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+                margin-bottom: 10px;
+            }
+            
+            p {
+                font-size: 0.85rem;
+                margin-bottom: 15px;
+            }
+            
+            .skill {
+                margin-top: 15px;
+                gap: 8px;
+            }
+            
+            .skill-box {
+                padding: 12px 8px;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-height: 600px) {
+            .container {
+                padding: 10px;
+            }
+            
+            img {
+                width: 80px;
+                height: 80px;
+                margin-bottom: 10px;
+            }
+            
+            h1 {
+                font-size: 1.3rem;
+                margin-bottom: 8px;
+            }
+            
+            p {
+                font-size: 0.8rem;
+                margin-bottom: 10px;
+            }
+            
+            #b {
+                padding: 8px 20px;
+                font-size: 0.9rem;
+                margin-top: 5px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav>
+        <div class="logo">AG</div>
+        <button><a href="index.html">Home</a></button>
+    </nav>
+
+    <div class="main-content">
+        <div class="container">
+            <div class="profile-section">
+                <img src="images/A_logo.jpg" alt="Profile Picture">
+                
+                <h1 id="title">ABOUT ME</h1>
+                
+                <p id="description">
+                    Hello! I'm Anjali Gharde, a passionate computer engineer.  
+                    I love exploring new ideas, working on creative projects,  
+                    and sharing my knowledge with others. Welcome to my personal page!
+                </p>
+                
+                <button id="b" onclick="showSkills()">View My Skills</button>
+            </div>
+
+            <div id="skillsContainer" class="skill hidden"></div>
+        </div>
+    </div>
+
+    <!-- <footer>
+        <p>&copy; 2023 Kiran Gharde. All rights reserved.</p>
+    </footer> -->
+
+    <script>
+        function showSkills() {
+            document.getElementById("title").innerText = "My Skills";
+            document.getElementById("description").classList.add("hidden");
+            document.getElementById("b").innerText = "Back to About Me";
+            document.getElementById("b").setAttribute("onclick", "showAbout()");
+            
+            const skillsContainer = document.getElementById("skillsContainer");
+            skillsContainer.classList.remove("hidden");
+            skillsContainer.innerHTML = "";
+            
+            const skills = [
+                "Java", "C++", "PHP", "HTML", 
+                "CSS", "JavaScript", "MySQL", 
+                "React"
+            ];
+            
+            skills.forEach(skill => {
+                let skillBox = document.createElement("div");
+                skillBox.classList.add("skill-box");
+                skillBox.innerText = skill;
+                skillsContainer.appendChild(skillBox);
+            });
+        }
+        
+        function showAbout() {
+            document.getElementById("title").innerText = "ABOUT ME";
+            document.getElementById("description").classList.remove("hidden");
+            document.getElementById("b").innerText = "View My Skills";
+            document.getElementById("b").setAttribute("onclick", "showSkills()");
+            
+            const skillsContainer = document.getElementById("skillsContainer");
+            skillsContainer.classList.add("hidden");
+        }
+    </script>
+</body>
+</html>

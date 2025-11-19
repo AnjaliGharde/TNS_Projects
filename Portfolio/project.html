@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Projects</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-image: url('https://sherm-law.com/wp-content/uploads/2019/12/workplace-investigation.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            text-align: center;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.42);
+            z-index: 1;
+        }
+
+        .content {
+            position: relative;
+            z-index: 2;
+            color: #ffffff;
+            font-size: 18px;
+            font-family: 'Times New Roman', Times, serif;
+            padding: 20px;
+            max-width: 650px;
+            text-align: center;
+        }
+
+        h1 { color: white; }
+        p { font-size: 16px; }
+
+        .btn {
+            color: white;
+            margin-top: 20px;
+            padding: 5px 20px;
+            border: 1px solid white;
+            background: transparent;
+            border-radius: 15px;
+            width: 20%;
+            cursor: pointer;
+            transition: 0.3s ease-in-out;
+        }
+
+        .btn:hover {
+            background: white;
+            color: black;
+        }
+
+        .container {
+            display: none;
+            margin-top: 40px;
+            background: transparent;
+            padding: 20px;
+            border-radius: 10px;
+            z-index: 2;
+        }
+
+        .box {
+            background: transparent;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            transition: 0.3s ease-in-out;
+            color: white;
+            border: 1px solid white;
+            width: 100%;
+            min-height: 200px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .box:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-custom {
+            margin-top: 10px;
+            padding: 10px 20px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            border-radius: 15px;
+            width: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s ease-in-out;
+        }
+
+        .btn-custom:hover {
+            background: white;
+            color: black;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: black;
+            padding: 5px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: end;
+            z-index: 1000;
+        }
+
+        .navbar button {
+            background: black;
+            color: black;
+            padding: 5px 15px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+        }
+
+        .navbar button:hover { background: gray; }
+        .navbar a { text-decoration: none; color: white; }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <button><a href="index.html">Home</a></button>
+    </nav>
+    
+    <div class="content" id="introContent">
+        <h1>My Projects</h1>
+        <p>Innovation is the key to progress, transforming ideas into solutions that shape the future. 
+           It fuels creativity, drives efficiency, and opens new possibilities, pushing boundaries to create 
+           a smarter and more sustainable world.</p>
+        <button class="btn" id="showProjectsBtn">Show</button>
+    </div>
+
+    <div class="container" id="projectsContainer">
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="box p-4">
+                    <h5>Patient Management</h5>
+                    <p>It streamlines the digital storage and retrieval of patient records.It improves hospital efficiency by providing quick access to patient history and reports.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="box p-4">
+                    <h5>Ecommerce Website</h5>
+                    <p>It allows users to buy and sell products online. It provides a seamless shopping experience with secure payments and easy navigation.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="box p-4">
+                    <h5>Online Certificate</h5>
+                    <p>An Online Certificate is a digital document awarded for completing a course or training. It verifies skills and achievements and can be shared easily.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById("showProjectsBtn").addEventListener("click", function() {
+            document.getElementById("introContent").style.display = "none";
+            document.getElementById("projectsContainer").style.display = "block";
+        });
+    </script>
+</body>
+</html>
