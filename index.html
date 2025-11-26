@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Maker Pro</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&family=Poppins:wght@300;400;600&family=Open+Sans:wght@300;400;600&family=Roboto:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-color: #4f46e5;
+            --secondary-color: #7c73e6;
+            --accent-color: #10b981;
+            --text-color: #1f2937;
+            --light-text: #6b7280;
+            --bg-color: #f9fafb;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+            --border-radius: 10px;
+            --font-primary: 'Inter', sans-serif;
+        }
+
+        body.dark {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --light-text: #cbd5e1;
+            --shadow: 0px 0px 20px rgba(255, 255, 255, 0.05);
+        }
+
+        body {
+            background: var(--bg-color);
+            font-family: var(--font-primary);
+            color: var(--text-color);
+            margin: 0;
+        }
+
+        header {
+            background: var(--card-bg);
+            box-shadow: var(--shadow);
+            padding: 15px 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .main {
+            display: flex;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .editor, .preview {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 25px;
+            width: 50%;
+            height: 85vh;
+            overflow-y: auto;
+            box-shadow: var(--shadow);
+        }
+
+        input, textarea {
+            width: 100%;
+            border: 1px solid var(--light-text);
+            padding: 10px;
+            border-radius: var(--border-radius);
+            background: var(--bg-color);
+            margin-top: 5px;
+        }
+
+        .btn {
+            padding: 10px;
+            border: none;
+            cursor: pointer;
+            background: var(--primary-color);
+            color: white;
+            border-radius: var(--border-radius);
+            margin-top: 10px;
+        }
+
+        /* Preview Styling */
+
+        .portfolio {
+            text-align: center;
+        }
+
+        .portfolio h1 {
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .portfolio h2 {
+            font-size: 1.2rem;
+            opacity: .7;
+        }
+
+        .skill-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 8px 12px;
+            margin: 5px;
+            border-radius: 20px;
+            display: inline-block;
+            font-size: 14px;
+        }
+
+        .section-title {
+            margin-top: 25px;
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 5px;
+            font-weight: 600;
+            text-align: left;
+        }
+
+        .project, .experience, .education {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+
+        /* Contact Section Styles */
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 10px;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--bg-color);
+            border-radius: var(--border-radius);
+            font-size: 14px;
+        }
+        
+        .contact-item i {
+            color: var(--primary-color);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+            justify-content: center;
+        }
+        
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background: var(--primary-color);
+            color: white;
+            border-radius: 50%;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            transform: translateY(-3px);
+            background: var(--secondary-color);
+        }
+
+        /* Project Box Styles */
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 15px;
+        }
+        
+        .project-box {
+            background: var(--bg-color);
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--primary-color);
+            text-align: left;
+        }
+        
+        .project-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .project-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .project-description {
+            color: var(--light-text);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .project-tech {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 15px;
+        }
+        
+        .tech-tag {
+            background: var(--primary-color);
+            color: white;
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        /* Toast */
+        #toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: var(--primary-color);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 6px;
+            display: none;
+        }
+
+        @media(max-width:900px) {
+            .main {
+                flex-direction: column;
+            }
+
+            .editor, .preview {
+                width: 100%;
+                height: auto;
+            }
+            
+            .contact-info {
+                flex-direction: column;
+            }
+            
+            .projects-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2><i class="fa-solid fa-rocket"></i> Portfolio Maker</h2>
+    <button class="btn" id="themeToggle"><i class="fa-solid fa-moon"></i></button>
+</header>
+
+<div class="main">
+
+    <!-- Editor -->
+    <div class="editor">
+        <h3>Personal Info</h3>
+        <input type="text" id="fullName" placeholder="Your Name" />
+        <input type="text" id="jobTitle" placeholder="Your Title" />
+        <textarea id="bio" placeholder="Write a short bio..."></textarea>
+
+        <h3>Contact Details</h3>
+        <input type="email" id="email" placeholder="Email Address">
+        <input type="tel" id="phone" placeholder="Phone Number">
+        <input type="text" id="location" placeholder="Location">
+        
+        <h4>Social Links</h4>
+        <input type="url" id="linkedin" placeholder="LinkedIn URL">
+        <input type="url" id="github" placeholder="GitHub URL">
+        <input type="url" id="portfolio" placeholder="Portfolio Website">
+        <input type="url" id="twitter" placeholder="Twitter URL">
+
+        <h3>Skills</h3>
+        <input type="text" id="skillInput" placeholder="Skill Name">
+        <button class="btn" id="addSkill">Add Skill</button>
+
+        <h3>Projects</h3>
+        <input type="text" id="projectTitle" placeholder="Project Title">
+        <textarea id="projectDesc" placeholder="Project Description..."></textarea>
+        <input type="text" id="projectTech" placeholder="Technologies used (comma separated)">
+        <button class="btn" id="addProject">Add Project</button>
+
+        <h3>Experience</h3>
+        <input type="text" id="expTitle" placeholder="Job Title">
+        <textarea id="expDesc" placeholder="Role Summary..."></textarea>
+        <button class="btn" id="addExperience">Add Experience</button>
+
+        <h3>Education</h3>
+        <input type="text" id="eduTitle" placeholder="Degree / Qualification">
+        <textarea id="eduDesc" placeholder="Institute and details..."></textarea>
+        <button class="btn" id="addEducation">Add Education</button>
+
+        <button class="btn" id="reset">Clear All</button>
+    </div>
+
+    <!-- Live Preview -->
+    <div class="preview">
+        <div class="portfolio">
+            <h1 id="pName">Your Name</h1>
+            <h2 id="pTitle">Your Title</h2>
+            <p id="pBio">Your bio will show here...</p>
+            
+            <h3 class="section-title">Contact</h3>
+            <div id="pContact">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <span id="pEmail">your.email@example.com</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <span id="pPhone">+1 (123) 456-7890</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span id="pLocation">Your City, Country</span>
+                    </div>
+                </div>
+                <div class="social-links" id="pSocial">
+                    <!-- Social links will be added here dynamically -->
+                </div>
+            </div>
+
+            <h3 class="section-title">Skills</h3>
+            <div id="pSkills"></div>
+
+            <h3 class="section-title">Projects</h3>
+            <div class="projects-grid" id="pProjects">
+                <!-- Project boxes will be added here dynamically -->
+            </div>
+
+            <h3 class="section-title">Experience</h3>
+            <div id="pExperience"></div>
+
+            <h3 class="section-title">Education</h3>
+            <div id="pEducation"></div>
+        </div>
+    </div>
+</div>
+
+<div id="toast">Saved ✔</div>
+
+<script>
+    const fullName = document.getElementById("fullName");
+    const jobTitle = document.getElementById("jobTitle");
+    const bio = document.getElementById("bio");
+
+    // Contact elements
+    const email = document.getElementById("email");
+    const phone = document.getElementById("phone");
+    const locationInput = document.getElementById("location");
+    const linkedin = document.getElementById("linkedin");
+    const github = document.getElementById("github");
+    const portfolio = document.getElementById("portfolio");
+    const twitter = document.getElementById("twitter");
+
+    const skillInput = document.getElementById("skillInput");
+    const projectTitle = document.getElementById("projectTitle");
+    const projectDesc = document.getElementById("projectDesc");
+    const projectTech = document.getElementById("projectTech");
+    const expTitle = document.getElementById("expTitle");
+    const expDesc = document.getElementById("expDesc");
+    const eduTitle = document.getElementById("eduTitle");
+    const eduDesc = document.getElementById("eduDesc");
+
+    const preview = {
+        name: document.getElementById("pName"),
+        title: document.getElementById("pTitle"),
+        bio: document.getElementById("pBio"),
+        email: document.getElementById("pEmail"),
+        phone: document.getElementById("pPhone"),
+        location: document.getElementById("pLocation"),
+        social: document.getElementById("pSocial"),
+        skills: document.getElementById("pSkills"),
+        projects: document.getElementById("pProjects"),
+        experience: document.getElementById("pExperience"),
+        education: document.getElementById("pEducation")
+    };
+
+    let data = { 
+        skills: [], 
+        projects: [], 
+        experience: [], 
+        education: [],
+        contact: {
+            email: "",
+            phone: "",
+            location: "",
+            linkedin: "",
+            github: "",
+            portfolio: "",
+            twitter: ""
+        }
+    };
+
+    function update() {
+        preview.name.textContent = fullName.value || "Your Name";
+        preview.title.textContent = jobTitle.value || "Your Title";
+        preview.bio.textContent = bio.value || "Your bio will show here...";
+
+        // Update contact details
+        preview.email.textContent = email.value || "your.email@example.com";
+        preview.phone.textContent = phone.value || "+1 (123) 456-7890";
+        preview.location.textContent = locationInput.value || "Your City, Country";
+        
+        // Update social links
+        preview.social.innerHTML = "";
+        if (linkedin.value) {
+            const link = document.createElement("a");
+            link.href = linkedin.value;
+            link.className = "social-link";
+            link.target = "_blank";
+            link.innerHTML = '<i class="fa-brands fa-linkedin-in"></i>';
+            preview.social.appendChild(link);
+        }
+        if (github.value) {
+            const link = document.createElement("a");
+            link.href = github.value;
+            link.className = "social-link";
+            link.target = "_blank";
+            link.innerHTML = '<i class="fa-brands fa-github"></i>';
+            preview.social.appendChild(link);
+        }
+        if (portfolio.value) {
+            const link = document.createElement("a");
+            link.href = portfolio.value;
+            link.className = "social-link";
+            link.target = "_blank";
+            link.innerHTML = '<i class="fa-solid fa-globe"></i>';
+            preview.social.appendChild(link);
+        }
+        if (twitter.value) {
+            const link = document.createElement("a");
+            link.href = twitter.value;
+            link.className = "social-link";
+            link.target = "_blank";
+            link.innerHTML = '<i class="fa-brands fa-twitter"></i>';
+            preview.social.appendChild(link);
+        }
+        
+        // If no social links, show placeholder
+        if (preview.social.children.length === 0) {
+            preview.social.innerHTML = `
+                <a href="#" class="social-link"><i class="fa-brands fa-linkedin-in"></i></a>
+                <a href="#" class="social-link"><i class="fa-brands fa-github"></i></a>
+                <a href="#" class="social-link"><i class="fa-solid fa-globe"></i></a>
+            `;
+        }
+
+        preview.skills.innerHTML = data.skills.map(s => `<span class="skill-tag">${s}</span>`).join("");
+        
+        // Update projects with boxes
+        preview.projects.innerHTML = "";
+        if (data.projects.length > 0) {
+            data.projects.forEach(project => {
+                const projectBox = document.createElement("div");
+                projectBox.className = "project-box";
+                projectBox.innerHTML = `
+                    <div class="project-title">${project.title}</div>
+                    <div class="project-description">${project.desc}</div>
+                    ${project.tech ? `<div class="project-tech">${project.tech.split(',').map(t => `<span class="tech-tag">${t.trim()}</span>`).join('')}</div>` : ''}
+                `;
+                preview.projects.appendChild(projectBox);
+            });
+        } else {
+            preview.projects.innerHTML = `
+                <div class="project-box">
+                    <div class="project-title">Sample Project</div>
+                    <div class="project-description">This is a sample project description. Add your own projects to showcase your work.</div>
+                    <div class="project-tech">
+                        <span class="tech-tag">HTML</span>
+                        <span class="tech-tag">CSS</span>
+                        <span class="tech-tag">JavaScript</span>
+                    </div>
+                </div>
+            `;
+        }
+        
+        preview.experience.innerHTML = data.experience.map(e => `<div class="experience"><strong>${e.title}</strong><p>${e.desc}</p></div>`).join("");
+        preview.education.innerHTML = data.education.map(ed => `<div class="education"><strong>${ed.title}</strong><p>${ed.desc}</p></div>`).join("");
+
+        // Update data object
+        data.contact = {
+            email: email.value,
+            phone: phone.value,
+            location: locationInput.value,
+            linkedin: linkedin.value,
+            github: github.value,
+            portfolio: portfolio.value,
+            twitter: twitter.value
+        };
+
+        localStorage.setItem("portfolioData", JSON.stringify(data));
+        showToast();
+    }
+
+    // Add event listeners for contact fields
+    email.addEventListener("input", update);
+    phone.addEventListener("input", update);
+    locationInput.addEventListener("input", update);
+    linkedin.addEventListener("input", update);
+    github.addEventListener("input", update);
+    portfolio.addEventListener("input", update);
+    twitter.addEventListener("input", update);
+
+    document.getElementById("addSkill").onclick = () => {
+        if (skillInput.value.trim()) {
+            data.skills.push(skillInput.value.trim());
+            skillInput.value = "";
+            update();
+        }
+    };
+
+    document.getElementById("addProject").onclick = () => {
+        if (projectTitle.value.trim()) {
+            data.projects.push({ 
+                title: projectTitle.value.trim(), 
+                desc: projectDesc.value.trim(),
+                tech: projectTech.value.trim()
+            });
+            projectTitle.value = "";
+            projectDesc.value = "";
+            projectTech.value = "";
+            update();
+        }
+    };
+
+    document.getElementById("addExperience").onclick = () => {
+        if (expTitle.value.trim()) {
+            data.experience.push({ title: expTitle.value, desc: expDesc.value });
+            expTitle.value = expDesc.value = "";
+            update();
+        }
+    };
+
+    document.getElementById("addEducation").onclick = () => {
+        if (eduTitle.value.trim()) {
+            data.education.push({ title: eduTitle.value, desc: eduDesc.value });
+            eduTitle.value = eduDesc.value = "";
+            update();
+        }
+    };
+
+    // Clear all
+    document.getElementById("reset").onclick = () => {
+        if (confirm("Clear everything?")) {
+            localStorage.removeItem("portfolioData");
+            data = { 
+                skills: [], 
+                projects: [], 
+                experience: [], 
+                education: [],
+                contact: {
+                    email: "",
+                    phone: "",
+                    location: "",
+                    linkedin: "",
+                    github: "",
+                    portfolio: "",
+                    twitter: ""
+                }
+            };
+            fullName.value = jobTitle.value = bio.value = "";
+            email.value = phone.value = locationInput.value = "";
+            linkedin.value = github.value = portfolio.value = twitter.value = "";
+            update();
+        }
+    };
+
+    // Theme Toggle
+    document.getElementById("themeToggle").onclick = () => {
+        document.body.classList.toggle("dark");
+    };
+
+    function showToast() {
+        const toast = document.getElementById("toast");
+        toast.style.display = "block";
+        setTimeout(() => toast.style.display = "none", 1200);
+    }
+
+    // Load previous saved data
+    const saved = JSON.parse(localStorage.getItem("portfolioData"));
+    if (saved) { 
+        data = saved; 
+        
+        // Load contact data if exists
+        if (data.contact) {
+            email.value = data.contact.email || "";
+            phone.value = data.contact.phone || "";
+            locationInput.value = data.contact.location || "";
+            linkedin.value = data.contact.linkedin || "";
+            github.value = data.contact.github || "";
+            portfolio.value = data.contact.portfolio || "";
+            twitter.value = data.contact.twitter || "";
+        }
+        
+        update(); 
+    }
+
+</script>
+</body>
+</html>
